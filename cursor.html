@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Cursor 样式大全</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .cursor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .cursor-item {
+            background: white;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cursor-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .cursor-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .cursor-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .cursor-area {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 3rem;
+            transition: background 0.3s ease;
+        }
+
+        .cursor-item:hover .cursor-area {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .cursor-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .cursor-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #666;
+            background: #f5f5f5;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .cursor-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+
+            .cursor-area {
+                height: 100px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖱️ CSS Cursor 样式大全</h1>
+        <p class="subtitle">将鼠标悬停在每个区域上查看不同的光标样式</p>
+
+        <div class="category">
+            <h2 class="category-title">通用样式</h2>
+            <div class="cursor-grid">
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: auto;">👆</div>
+                    <div class="cursor-name">Auto</div>
+                    <div class="cursor-code">cursor: auto;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: default;">👆</div>
+                    <div class="cursor-name">Default</div>
+                    <div class="cursor-code">cursor: default;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: none;">👆</div>
+                    <div class="cursor-name">None</div>
+                    <div class="cursor-code">cursor: none;</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2 class="category-title">链接与状态</h2>
+            <div class="cursor-grid">
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: pointer;">👆</div>
+                    <div class="cursor-name">Pointer</div>
+                    <div class="cursor-code">cursor: pointer;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: context-menu;">👆</div>
+                    <div class="cursor-name">Context Menu</div>
+                    <div class="cursor-code">cursor: context-menu;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: help;">👆</div>
+                    <div class="cursor-name">Help</div>
+                    <div class="cursor-code">cursor: help;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: progress;">👆</div>
+                    <div class="cursor-name">Progress</div>
+                    <div class="cursor-code">cursor: progress;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: wait;">👆</div>
+                    <div class="cursor-name">Wait</div>
+                    <div class="cursor-code">cursor: wait;</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2 class="category-title">选择样式</h2>
+            <div class="cursor-grid">
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: cell;">👆</div>
+                    <div class="cursor-name">Cell</div>
+                    <div class="cursor-code">cursor: cell;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: crosshair;">👆</div>
+                    <div class="cursor-name">Crosshair</div>
+                    <div class="cursor-code">cursor: crosshair;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: text;">👆</div>
+                    <div class="cursor-name">Text</div>
+                    <div class="cursor-code">cursor: text;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: vertical-text;">👆</div>
+                    <div class="cursor-name">Vertical Text</div>
+                    <div class="cursor-code">cursor: vertical-text;</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2 class="category-title">拖拽与移动</h2>
+            <div class="cursor-grid">
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: alias;">👆</div>
+                    <div class="cursor-name">Alias</div>
+                    <div class="cursor-code">cursor: alias;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: copy;">👆</div>
+                    <div class="cursor-name">Copy</div>
+                    <div class="cursor-code">cursor: copy;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: move;">👆</div>
+                    <div class="cursor-name">Move</div>
+                    <div class="cursor-code">cursor: move;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: no-drop;">👆</div>
+                    <div class="cursor-name">No Drop</div>
+                    <div class="cursor-code">cursor: no-drop;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: not-allowed;">👆</div>
+                    <div class="cursor-name">Not Allowed</div>
+                    <div class="cursor-code">cursor: not-allowed;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: grab;">👆</div>
+                    <div class="cursor-name">Grab</div>
+                    <div class="cursor-code">cursor: grab;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: grabbing;">👆</div>
+                    <div class="cursor-name">Grabbing</div>
+                    <div class="cursor-code">cursor: grabbing;</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2 class="category-title">调整大小</h2>
+            <div class="cursor-grid">
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: all-scroll;">👆</div>
+                    <div class="cursor-name">All Scroll</div>
+                    <div class="cursor-code">cursor: all-scroll;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: col-resize;">👆</div>
+                    <div class="cursor-name">Col Resize</div>
+                    <div class="cursor-code">cursor: col-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: row-resize;">👆</div>
+                    <div class="cursor-name">Row Resize</div>
+                    <div class="cursor-code">cursor: row-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: n-resize;">👆</div>
+                    <div class="cursor-name">N Resize</div>
+                    <div class="cursor-code">cursor: n-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: e-resize;">👆</div>
+                    <div class="cursor-name">E Resize</div>
+                    <div class="cursor-code">cursor: e-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: s-resize;">👆</div>
+                    <div class="cursor-name">S Resize</div>
+                    <div class="cursor-code">cursor: s-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: w-resize;">👆</div>
+                    <div class="cursor-name">W Resize</div>
+                    <div class="cursor-code">cursor: w-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: ne-resize;">👆</div>
+                    <div class="cursor-name">NE Resize</div>
+                    <div class="cursor-code">cursor: ne-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: nw-resize;">👆</div>
+                    <div class="cursor-name">NW Resize</div>
+                    <div class="cursor-code">cursor: nw-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: se-resize;">👆</div>
+                    <div class="cursor-name">SE Resize</div>
+                    <div class="cursor-code">cursor: se-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: sw-resize;">👆</div>
+                    <div class="cursor-name">SW Resize</div>
+                    <div class="cursor-code">cursor: sw-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: ew-resize;">👆</div>
+                    <div class="cursor-name">EW Resize</div>
+                    <div class="cursor-code">cursor: ew-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: ns-resize;">👆</div>
+                    <div class="cursor-name">NS Resize</div>
+                    <div class="cursor-code">cursor: ns-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: nesw-resize;">👆</div>
+                    <div class="cursor-name">NESW Resize</div>
+                    <div class="cursor-code">cursor: nesw-resize;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: nwse-resize;">👆</div>
+                    <div class="cursor-name">NWSE Resize</div>
+                    <div class="cursor-code">cursor: nwse-resize;</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2 class="category-title">缩放样式</h2>
+            <div class="cursor-grid">
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: zoom-in;">👆</div>
+                    <div class="cursor-name">Zoom In</div>
+                    <div class="cursor-code">cursor: zoom-in;</div>
+                </div>
+
+                <div class="cursor-item">
+                    <div class="cursor-area" style="cursor: zoom-out;">👆</div>
+                    <div class="cursor-name">Zoom Out</div>
+                    <div class="cursor-code">cursor: zoom-out;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
